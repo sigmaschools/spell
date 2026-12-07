@@ -26,7 +26,7 @@ compass app dev .        # the app beside a panel showing what Compass reads
 node --test test/*.test.js   # the learning logic's tests
 ```
 
-The words are in `words.js`, the logic in `spell.js`, the page in `index.html`. `compass-app.js` is the Compass helper, copied in by `compass app init`.
+The words are in `words.js`, the logic in `spell.js`, the page in `index.html`. `compass-app.js` is the Compass helper, copied in by `compass app init`. `ui/` is the Compass design (colour tokens, shared components and the Inter typeface, under the SIL Open Font License), copied from Compass's `compass/design/`.
 
 ## Licence
 

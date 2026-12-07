@@ -1,0 +1,252 @@
+/* Copyright 2026 Sigma */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* Compass's shared components for plain HTML apps (docs/design/README.md).
+   Load tokens.css first. Every rule reads the --c-* tokens, so nothing here
+   names a colour. Prefixed .c-, so an app's own classes never collide. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--c-font-ui);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.c-nums {
+  font-variant-numeric: tabular-nums;
+}
+.c-muted {
+  color: var(--c-muted);
+}
+.c-faint {
+  color: var(--c-faint);
+}
+.c-reading {
+  font-family: var(--c-font-reading);
+}
+.c-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+/* Cards: a quiet 1px line, no shadow. A finished card sits on the page colour. */
+.c-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--c-radius-card);
+  padding: 24px;
+}
+.c-card[data-state="done"] {
+  background: var(--c-page);
+}
+.c-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--c-radius-pill);
+  background: var(--c-good-soft);
+  color: var(--c-good);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Pill buttons: at least 44px tall; the primary one is pressed paper. */
+.c-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--c-radius-pill);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  border: 1px solid var(--c-line-hover);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  transition:
+    transform 110ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 110ms ease;
+}
+.c-btn:hover:not(:disabled) {
+  border-color: var(--c-line-strong);
+  background: var(--c-page);
+}
+.c-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.c-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.c-btn:focus-visible,
+.c-tile:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.c-btn-primary {
+  background: var(--c-accent);
+  border-color: transparent;
+  color: var(--c-accent-ink);
+  box-shadow:
+    inset 0 -2px 0 rgba(255, 255, 255, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.c-btn-primary:hover:not(:disabled) {
+  background: var(--c-accent-hover);
+  border-color: transparent;
+}
+.c-btn-primary:active:not(:disabled) {
+  box-shadow: none;
+}
+.c-btn-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--c-muted);
+}
+.c-btn-quiet:hover:not(:disabled) {
+  background: var(--c-quiet);
+  border-color: transparent;
+  color: var(--c-ink);
+}
+
+/* Text fields. */
+.c-input {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: var(--c-radius-ctrl);
+  border: 1.5px solid var(--c-line-strong);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+.c-input:focus {
+  outline: none;
+  border-color: var(--c-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-focus) 14%, transparent);
+}
+
+/* Answer tiles: data-state is selected, correct or retry. */
+.c-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 16px;
+  border-radius: var(--c-radius-ctrl);
+  border: 1px solid var(--c-line-hover);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 110ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+.c-tile:hover:not(:disabled) {
+  border-color: var(--c-line-strong);
+  background: var(--c-page);
+}
+.c-tile:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.c-tile[data-state="selected"] {
+  border-color: var(--c-ink);
+  background: var(--c-accent-soft);
+  box-shadow: 0 0 0 1px var(--c-ink);
+}
+.c-tile[data-state="correct"] {
+  border-color: var(--c-good);
+  background: var(--c-good-soft);
+}
+.c-tile[data-state="retry"] {
+  border-color: var(--c-miss);
+  background: var(--c-miss-soft);
+}
+
+/* A slim progress bar inside an app: <div class="c-progress"><span style="width: 40%"></span></div>. */
+.c-progress {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--c-radius-pill);
+  background: var(--c-track);
+  overflow: hidden;
+}
+.c-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c-accent);
+  transition: width 240ms ease;
+}
+.c-progress.good > span {
+  background: var(--c-good-bar);
+}
+
+/* Calm feedback. A miss is never alarm red. */
+.c-banner {
+  border-radius: var(--c-radius-ctrl);
+  padding: 12px 16px;
+  font-size: 15px;
+}
+.c-banner.good {
+  background: var(--c-good-soft);
+  color: var(--c-good);
+  font-weight: 600;
+}
+.c-banner.miss {
+  background: var(--c-miss-soft);
+  color: var(--c-ink);
+}
+.c-banner.warn {
+  background: var(--c-warn-soft);
+  color: var(--c-warn);
+  font-weight: 600;
+}
+
+/* The end screen: one centred card, a quiet green eyebrow, numbers that line up. */
+.c-finished {
+  max-width: 560px;
+  margin: 48px auto;
+  text-align: center;
+}
+.c-finished .c-eyebrow {
+  color: var(--c-good);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
