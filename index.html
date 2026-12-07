@@ -16,6 +16,7 @@
   .hidden { display: none; }
   .bar-row { display: flex; align-items: center; gap: 14px; margin: 0 0 1.2em; }
   .bar-row .c-progress { flex: 1; }
+  .bar-row .c-progress[hidden] { display: none; }
   .bar-row #progress { margin: 0; font-size: 15px; white-space: nowrap; }
   .sentence { font-size: 1.1em; margin: .6em 0 1em; }
   .blank { display: inline-block; min-width: 4em; border-bottom: 2px solid currentColor; }
@@ -172,8 +173,9 @@ function render(m, wrote) {
   const unscored = step.kind === "retest" ? "Once more" : step.kind === "learn" ? "New word" : null;
   $("progress").textContent =
     unscored ?? (work.placement ? `Word ${done + 1}` : `Word ${Math.min(done + 1, scored)} of ${scored}`);
-  // The slim bar fills with the scored words done; placement has no known end, so it stays empty.
+  // The slim bar fills with the scored words done; placement has no known end, so it is hidden.
   $("bar").style.width = work.placement || !scored ? "0%" : `${Math.round((100 * done) / scored)}%`;
+  document.querySelector(".c-progress").hidden = !!work.placement || !scored;
   $("right").textContent = "";
   $("shown").replaceChildren();
   $("sentence").replaceChildren(sentenceWithBlank(w));
