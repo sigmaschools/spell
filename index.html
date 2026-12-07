@@ -5,26 +5,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spell</title>
+<!-- The Compass design (ui/: tokens, components and the Inter typeface, copied
+     from Compass's compass/design; guidelines in Compass's compass/docs/design/README.md).
+     Light only, as every student screen is. -->
+<link rel="stylesheet" href="ui/tokens.css">
+<link rel="stylesheet" href="ui/compass-ui.css">
 <style>
-  :root { color-scheme: light dark; --mark: #b4005a; --ok: #1a7f37; --muted: #6b6b6b; }
-  @media (prefers-color-scheme: dark) { :root { --mark: #ff7ab8; --ok: #56d364; --muted: #9a9a9a; } }
-  body { font: 22px/1.5 system-ui, sans-serif; max-width: 680px; margin: 8vh auto; padding: 0 24px; }
-  h1 { font-size: 1.6em; margin: 0 0 .4em; }
-  button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; }
-  button.primary { background: #2f5bd3; border-color: #2f5bd3; color: #fff; }
-  input { font: inherit; font-size: 1.3em; padding: 8px 12px; width: 12em; max-width: 100%; border-radius: 8px; border: 2px solid var(--muted); }
+  body { font-size: 22px; line-height: 1.5; max-width: 680px; margin: 8vh auto; padding: 0 24px; }
+  h1 { font-size: 34px; font-weight: 600; letter-spacing: -0.022em; line-height: 1.15; margin: 0 0 .5em; }
   .hidden { display: none; }
-  .muted { color: var(--muted); }
+  .bar-row { display: flex; align-items: center; gap: 14px; margin: 0 0 1.2em; }
+  .bar-row .c-progress { flex: 1; }
+  .bar-row #progress { margin: 0; font-size: 15px; white-space: nowrap; }
   .sentence { font-size: 1.1em; margin: .6em 0 1em; }
   .blank { display: inline-block; min-width: 4em; border-bottom: 2px solid currentColor; }
-  .shown { font-size: 2.4em; letter-spacing: .04em; margin: .2em 0; }
-  .shown mark { background: none; color: var(--mark); text-decoration: underline; text-underline-offset: .15em; }
-  .wrote { text-decoration: line-through; }
+  .shown { font-size: 2.4em; font-weight: 600; letter-spacing: .02em; margin: .2em 0; }
+  /* The tricky letters: a calm underline on a soft tint, never alarm red. */
+  .shown mark { background: var(--c-miss-soft); color: var(--c-miss); border-radius: 6px; padding: 0 .04em;
+    text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .15em; }
+  .wrote { text-decoration: line-through; color: var(--c-muted); }
   .right { font-weight: 600; min-height: 1.5em; }
-  .right.ok { color: var(--ok); }
+  .right.ok { color: var(--c-good); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  form { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  ul { padding-left: 1.2em; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  #answer { font-size: 1.3em; width: 12em; max-width: 100%; min-height: 56px; }
+  #finished .score { font-size: 28px; font-weight: 600; margin: .2em 0 .6em; }
+  #finished ul { display: inline-block; text-align: left; padding-left: 1.2em; margin: 0 0 .8em; }
 </style>
 <script src="compass-app.js"></script>
 <script src="words.js"></script>
@@ -35,7 +41,7 @@
   <section id="start">
     <h1>Spell</h1>
     <p id="intro"></p>
-    <button id="go" class="primary">Start</button>
+    <button id="go" class="c-btn c-btn-primary">Start</button>
   </section>
 
   <!-- Nothing owed today (only seen when opened outside a plan). -->
@@ -51,24 +57,24 @@
   </section>
 
   <section id="word" class="hidden">
-    <p id="progress" class="muted"></p>
+    <div class="bar-row"><div class="c-progress" aria-hidden="true"><span id="bar" style="width: 0%"></span></div><p id="progress" class="c-muted c-nums"></p></div>
     <p id="lead"></p>
     <p id="shown" class="shown hidden"></p>
     <p id="sentence" class="sentence"></p>
     <form id="form">
-      <input id="answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the word">
-      <button class="primary">Check</button>
-      <button type="button" id="hear">Hear again</button>
+      <input id="answer" class="c-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the word">
+      <button class="c-btn c-btn-primary">Check</button>
+      <button type="button" id="hear" class="c-btn">Hear again</button>
     </form>
     <p id="right" class="right" aria-live="polite"></p>
   </section>
 
   <!-- The end screen; compass.json's doneWhen matches it. -->
-  <section id="finished" class="hidden">
-    <h1>Finished</h1>
-    <p id="score"></p>
+  <section id="finished" class="hidden c-card c-finished">
+    <p class="c-eyebrow">Finished</p>
+    <p id="score" class="score c-nums"></p>
     <div id="practise"></div>
-    <p id="learned" class="muted"></p>
+    <p id="learned" class="c-muted c-nums"></p>
   </section>
 
 <script>
@@ -166,6 +172,8 @@ function render(m, wrote) {
   const unscored = step.kind === "retest" ? "Once more" : step.kind === "learn" ? "New word" : null;
   $("progress").textContent =
     unscored ?? (work.placement ? `Word ${done + 1}` : `Word ${Math.min(done + 1, scored)} of ${scored}`);
+  // The slim bar fills with the scored words done; placement has no known end, so it stays empty.
+  $("bar").style.width = work.placement || !scored ? "0%" : `${Math.round((100 * done) / scored)}%`;
   $("right").textContent = "";
   $("shown").replaceChildren();
   $("sentence").replaceChildren(sentenceWithBlank(w));

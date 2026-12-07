@@ -1,0 +1,167 @@
+/* Copyright 2026 Sigma */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* Compass design tokens: the one source of every colour, typeface and shape
+   Compass and its first-party apps use (docs/design/README.md). Components read
+   these custom properties and never a raw colour, so a screen changes theme by
+   an attribute on <html> alone:
+
+   - no attribute: light only. Student screens and learning apps.
+   - data-adaptive-theme: light or dark, following the device. Adult screens.
+   - data-adaptive-theme with data-theme="light" or "dark": an adult's own choice.
+
+   Copied unchanged into apps (compass app init); change it here first. */
+
+/* Inter, by The Inter Project Authors, under the SIL Open Font License 1.1
+   (fonts/OFL.txt). One variable file, weights 400 to 700, Latin only, so pages
+   look the same offline. Any other script falls back to the system font. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/inter-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+2713, U+2717, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces, quiet borders and ink. Every text pair is at least 4.5:1. */
+  --c-bg: #ffffff;
+  --c-page: #f7f8fa;
+  --c-surface: #ffffff;
+  --c-quiet: #f5f6f8;
+  --c-quiet-line: #eceef2;
+  --c-quiet-ink: #525660;
+  --c-line: #eceef2;
+  --c-line-hover: #d6dae2;
+  --c-line-strong: #c6cbd5;
+  --c-track: #eff1f5;
+  --c-paper: #fcfbf8;
+  --c-ink: #141518;
+  --c-muted: #5c606a;
+  --c-faint: #6b707c;
+  --c-accent: #141518;
+  --c-accent-hover: #2a2d34;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #f0f2f5;
+  --c-focus: #2563eb;
+  --c-good: #15803d;
+  --c-good-bar: #22c55e;
+  --c-good-soft: #eaf7ef;
+  --c-warn: #92540a;
+  --c-warn-soft: #fef6e4;
+  --c-miss: #b44318;
+  --c-miss-soft: #fdf2ec;
+  --c-danger: #c62828;
+  --c-mark: #fef0b8;
+  --c-shadow: rgba(20, 21, 24, 0.04);
+  --c-shadow-strong: rgba(20, 21, 24, 0.14);
+  --c-tint: 14%;
+  --c-initial: 100%;
+
+  /* Subjects: on their bars and small dots only, never a whole card. */
+  --c-sub-math: #2563eb;
+  --c-sub-reading: #6d4aff;
+  --c-sub-spell: #c2416b;
+  --c-sub-writing: #0f766e;
+  --c-sub-science: #2f855a;
+  --c-sub-social: #c97a20;
+
+  /* Typefaces. The serif is for long passages only. */
+  --c-font-ui: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --c-font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --c-font-reading: "Iowan Old Style", "Charter", Georgia, Cambria, serif;
+
+  /* Shapes. The bar height is fixed: the Mac and iPad hosts place an app 48 px down. */
+  --c-radius-card: 16px;
+  --c-radius-ctrl: 10px;
+  --c-radius-pill: 999px;
+  --c-bar-height: 48px;
+  --c-rail-width: 72px;
+}
+
+/* Adult screens: light or dark, following the device unless an adult chose. */
+:root[data-adaptive-theme] {
+  color-scheme: light dark;
+}
+:root[data-adaptive-theme][data-theme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-adaptive-theme]:not([data-theme="light"]) {
+    --c-bg: #131417;
+    --c-page: #0e0f12;
+    --c-surface: #1b1d22;
+    --c-quiet: #181a1f;
+    --c-quiet-line: #262932;
+    --c-quiet-ink: #a4aab8;
+    --c-line: #262932;
+    --c-line-hover: #383d4a;
+    --c-line-strong: #464c5c;
+    --c-track: #242730;
+    --c-paper: #181a1f;
+    --c-ink: #f2f4f7;
+    --c-muted: #9ca2b0;
+    --c-faint: #868d9c;
+    --c-accent: #f2f4f7;
+    --c-accent-hover: #d8dce4;
+    --c-accent-ink: #111216;
+    --c-accent-soft: #252831;
+    --c-focus: #7ba6ff;
+    --c-good: #4ade80;
+    --c-good-bar: #22c55e;
+    --c-good-soft: #12291b;
+    --c-warn: #f5c542;
+    --c-warn-soft: #2b230f;
+    --c-miss: #fb923c;
+    --c-miss-soft: #2f1d13;
+    --c-danger: #f87171;
+    --c-mark: #554718;
+    --c-shadow: rgba(0, 0, 0, 0.3);
+    --c-shadow-strong: rgba(0, 0, 0, 0.5);
+    --c-tint: 30%;
+    --c-initial: 62%;
+  }
+}
+
+/* Dark chosen by an adult, whatever the device says. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #131417;
+  --c-page: #0e0f12;
+  --c-surface: #1b1d22;
+  --c-quiet: #181a1f;
+  --c-quiet-line: #262932;
+  --c-quiet-ink: #a4aab8;
+  --c-line: #262932;
+  --c-line-hover: #383d4a;
+  --c-line-strong: #464c5c;
+  --c-track: #242730;
+  --c-paper: #181a1f;
+  --c-ink: #f2f4f7;
+  --c-muted: #9ca2b0;
+  --c-faint: #868d9c;
+  --c-accent: #f2f4f7;
+  --c-accent-hover: #d8dce4;
+  --c-accent-ink: #111216;
+  --c-accent-soft: #252831;
+  --c-focus: #7ba6ff;
+  --c-good: #4ade80;
+  --c-good-bar: #22c55e;
+  --c-good-soft: #12291b;
+  --c-warn: #f5c542;
+  --c-warn-soft: #2b230f;
+  --c-miss: #fb923c;
+  --c-miss-soft: #2f1d13;
+  --c-danger: #f87171;
+  --c-mark: #554718;
+  --c-shadow: rgba(0, 0, 0, 0.3);
+  --c-shadow-strong: rgba(0, 0, 0, 0.5);
+  --c-tint: 30%;
+  --c-initial: 62%;
+}
