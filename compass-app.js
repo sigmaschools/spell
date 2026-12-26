@@ -20,7 +20,7 @@
 // works: launch() returns no parts, no state and the device's own date, and
 // reports are written as usual, so the app behaves the same everywhere.
 //
-// Full guide: compass/docs/apps/ in the Compass repository.
+// Full guide: compass/sdk/appkit/docs/ in the Compass repository.
 
 (function (global) {
   "use strict";
