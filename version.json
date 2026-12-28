@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{"version":"{{ site.github.build_revision | slice: 0, 7 }}","updatedAt":"{{ site.time | date_to_xmlschema }}"}

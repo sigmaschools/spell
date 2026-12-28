@@ -28,6 +28,8 @@ node --test test/*.test.js   # the learning logic's tests
 
 The words are in `words.js`, the logic in `spell.js`, the page in `index.html`. `compass-app.js` is the Compass helper, copied in by `compass app init`. `ui/` is the Compass design (colour tokens, shared components and the Inter typeface, under the SIL Open Font License), copied from Compass's `compass/design/`.
 
+Each release says which one it is: GitHub Pages fills in `version.json` (the short commit and the time) when it builds the site, and Compass's Lab shows it beside the app. There is nothing to update by hand.
+
 ## Licence
 
 Apache 2.0. See [LICENSE](LICENSE).
